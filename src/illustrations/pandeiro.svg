@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+  <defs>
+    <linearGradient id="rim" x2="0" y2="1"><stop stop-color="#e1ac71"/><stop offset=".6" stop-color="#9b5b41"/><stop offset="1" stop-color="#73453b"/></linearGradient>
+    <radialGradient id="skin" cx=".32" cy=".4" r=".7"><stop stop-color="#fff6dc"/><stop offset=".77" stop-color="#ead7ae"/><stop offset="1" stop-color="#c7a379"/></radialGradient>
+  </defs>
+  <ellipse cx="90" cy="143" rx="66" ry="8" fill="#081b37" opacity=".25"/>
+  <g transform="rotate(-20 90 90)" stroke="#643f34" stroke-width="2">
+    <path d="M24 81v19c0 22 30 40 66 40s66-18 66-40V81Z" fill="url(#rim)"/>
+    <g fill="#493140"><rect x="28" y="103" width="21" height="8" rx="4"/><rect x="58" y="122" width="24" height="9" rx="4"/><rect x="98" y="122" width="24" height="9" rx="4"/><rect x="131" y="103" width="21" height="8" rx="4"/></g>
+    <path d="M30 107h17m13 19h20m20 0h20m13-19h17" stroke="#f5d899" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="90" cy="81" rx="66" ry="40" fill="url(#rim)"/>
+    <ellipse cx="90" cy="79" rx="60" ry="35" fill="url(#skin)"/>
+    <ellipse cx="90" cy="80" rx="56" ry="31" fill="none" stroke="#fff1c5" stroke-width="1.5"/>
+  </g>
+</svg>

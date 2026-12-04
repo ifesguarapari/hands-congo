@@ -1,0 +1,165 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#173d70"><link rel="manifest" href="/manifest.webmanifest"><title>Hands Congo · O corpo vira música</title><style>
+[x-cloak]{display:none!important}
+html,body{margin:0;background:#102b50}
+.boot-loader{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#102b50;color:#f8faff;font:16px system-ui,sans-serif;z-index:1000}
+.boot-loader[hidden]{display:none}
+.boot-spinner{width:44px;height:44px;border:3px solid #496b97;border-top-color:#f5a9c5;border-radius:50%;animation:boot-spin .9s linear infinite}
+@keyframes boot-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.boot-spinner{animation:none}}
+</style></head><body><div id="boot-loader" class="boot-loader" role="status" aria-live="polite"><span class="boot-spinner" aria-hidden="true"></span><span>Carregando Hands Congo…</span></div><noscript><style>#boot-loader{display:none}</style><p style="color:#f8faff;padding:24px;font-family:system-ui">Ative o JavaScript para jogar Hands Congo.</p></noscript><main x-data="game" :class="{'game-active': state === 'playing'}" x-cloak>
+<header><a href="/" class="brand">hands<span>congo</span><small>RITMO, CORPO E CULTURA CAPIXABA</small></a><a class="tradition-link" href="#tradicao" x-show="state !== 'playing'">Conheça a tradição</a></header>
+<section class="intro" x-show="state === 'intro'">
+  <div>
+    <span class="eyebrow">SINTA O RITMO DO ESPÍRITO SANTO</span>
+    <h1>Seu corpo.<br>Uma banda<br><em>inteira.</em></h1>
+    <p>Entre na roda. Descubra os sons do congo e faça música com o movimento das suas mãos.</p>
+    <div class="actions">
+      <button @click="nextIntro()" x-text="step === 3 ? 'Vamos começar' : 'Próxima explicação'"></button>
+      <button class="ghost" @click="ready()">Pular introdução</button>
+    </div>
+    <p class="fine">Câmera processada no seu dispositivo. Sem gravação.</p>
+  </div>
+  <div class="lesson">
+    <span class="eyebrow" x-text="'CONHEÇA O MOVIMENTO · ' + (step + 1) + ' / 4'"></span>
+    <figure class="gesture-demo">
+      <div x-ref="gestureDrawing" x-html="gestureArt(step, reducedMotion)"></div>
+      <figcaption>Vista espelhada, como na câmera</figcaption>
+    </figure>
+    <div class="lesson-instrument">
+      <img :src="art(step)" alt="" width="58" height="58">
+      <h2 x-text="names[step]"></h2>
+    </div>
+    <p class="lesson-gesture" x-text="gestures[step]"></p>
+    <p class="fine" x-text="concepts[step]"></p>
+    <div class="lesson-controls">
+      <button class="ghost replay-gesture" @click="demonstrate()"
+        x-text="reducedMotion ? 'Ouvir instrumento' : 'Repetir com som'"></button>
+    </div>
+    <div class="steps">
+      <template x-for="(name, i) in names" :key="name">
+        <button :aria-label="'Ver gesto de ' + name" :aria-current="step === i ? 'step' : null"
+          :class="{selected: step === i}" @click="demonstrate(i)"></button>
+      </template>
+    </div>
+    <p class="fine" role="status" x-show="message" x-text="message"></p>
+  </div>
+</section>
+<section class="ready" x-show="state === 'ready'">
+  <span class="eyebrow">A RODA VAI COMEÇAR</span>
+  <h1 x-text="song.title"></h1>
+  <p><strong x-text="bpm + ' batidas por minuto'"></strong> · Toque o instrumento que estiver em verde. Ele muda a cada <span x-text="beatsPerInstrument"></span> batidas.</p>
+  <p>O arranjo de estudo combina a letra da cartilha com percussão acústica.</p>
+  <div class="actions">
+    <button @click="start()" :disabled="loading" x-text="loading ? 'Preparando a roda…' : 'Jogar'"></button>
+    <button class="ghost" @click="intro()">Voltar à introdução</button>
+  </div>
+  <p role="status" x-text="message"></p>
+  <p class="fine">Você também pode tocar com os botões ou teclas 1 a 4. Pandeiro: tecla 5.</p>
+</section>
+
+<section x-show="state === 'playing'" class="play">
+  <div class="camera" :class="{'camera-live': cameraOn}">
+    <div class="camera-frame" :style="{'--camera-ratio': cameraRatio}">
+      <video x-ref="video" autoplay playsinline muted @loadedmetadata="updateCameraSize($event.target)"
+        @resize="updateCameraSize($event.target)" :class="{hidden: !cameraOn}"></video>
+      <template x-for="marker in markers" :key="marker.index">
+        <div class="body-marker" :style="`left:${(1-marker.x)*100}%;top:${marker.y*100}%`">
+          <img :src="art(marker.index)" alt="" width="65" height="65">
+        </div>
+      </template>
+    </div>
+  </div>
+
+  <header class="play-heading">
+    <div>
+      <h2 x-text="song.title"></h2>
+      <p x-text="cameraOn ? 'Câmera espelhada' : 'Modo manual · teclas 1 a 4'"></p>
+    </div>
+    <div class="play-progress">
+      <span x-text="beat < 0 ? 'Preparação' : 'Batida ' + (beat + 1) + ' / ' + total"></span>
+      <progress :value="Math.max(0, beat + 1)" :max="total" aria-label="Progresso da música"></progress>
+    </div>
+    <button class="ghost" @click="finish()">Encerrar</button>
+  </header>
+
+  <div class="play-stage">
+    <div class="entry-countdown" x-show="beat < 0" role="status" aria-live="polite" aria-atomic="true">
+      <span>Prepare-se</span>
+      <strong x-show="preparation !== null" x-text="preparation"></strong>
+    </div>
+
+    <div class="instruments" role="group" aria-label="Instrumentos do desafio">
+      <template x-for="(name, i) in names" :key="name">
+        <button :class="{target: target === i, active: active === i}" @click="strike(i)" :title="gestures[i]">
+          <img :src="art(i)" width="86" height="86" alt="">
+          <strong x-text="name"></strong>
+          <span class="your-turn" x-text="target === i ? 'Sua vez!' : i + 1" aria-hidden="true"></span>
+        </button>
+      </template>
+    </div>
+
+    <aside class="play-culture">
+      <div class="historic-slides" role="group" aria-label="Lugares históricos capixabas">
+        <figure>
+          <div class="historic-images">
+            <template x-for="(place, index) in historicPlaces" :key="place.name">
+              <img :src="place.image" alt="" width="1000" height="420" :hidden="placeIndex !== index">
+            </template>
+          </div>
+          <figcaption>
+            <strong x-text="historicPlaces[placeIndex].name"></strong>
+            <span x-text="historicPlaces[placeIndex].city"></span>
+          </figcaption>
+        </figure>
+        <div class="slide-controls" role="group" aria-label="Controles do slideshow">
+          <button class="ghost" @click="togglePlacePause()" x-text="placePaused ? 'Continuar' : 'Pausar'"></button>
+          <button class="ghost" @click="nextPlace()" aria-label="Próximo lugar histórico">Próximo</button>
+        </div>
+      </div>
+      <figure class="congo-round" :class="{'dancing': beat >= 0 && !reducedMotion}" :style="{'--dance-bpm': bpm}">
+        <div x-html="dancers"></div>
+        <figcaption>Mulheres na roda de congo</figcaption>
+      </figure>
+    </aside>
+  </div>
+
+  <div class="play-bottom">
+    <div class="karaoke">
+      <span class="eyebrow" x-text="verse?.sectionLabel || 'Cante junto'"></span>
+      <h2 class="lyric-line" x-show="verse" :aria-label="verse?.text">
+        <template x-for="(word, i) in (verse?.words ?? [])" :key="word.start">
+          <span class="lyric-word" :class="{'lyric-now': wordIndex === i, 'lyric-past': wordIndex === -1 || i < wordIndex}" x-text="word.text"></span>
+        </template>
+      </h2>
+      <p class="next-line" x-show="nextLine"><span x-text="beat < 0 ? 'Primeiro verso' : 'Próximo verso'"></span><br><span x-text="nextLine"></span></p>
+    </div>
+    <div class="automatic" role="group" aria-label="Percussão adicional">
+      <span class="band-part" :class="{pulse: shakerPulse}" title="Chocalho automático"><img :src="art(4)" alt="" width="37" height="37">Chocalho</span>
+      <span class="band-part" :class="{pulse: trianglePulse}" title="Triângulo automático"><img :src="art(5)" alt="" width="37" height="37">Triângulo</span>
+      <button class="ghost band-part" @click="strike(6)"><img :src="art(6)" alt="" width="37" height="37">Pandeiro · 5</button>
+    </div>
+    <p class="play-message" role="status" x-show="message" x-text="message"></p>
+  </div>
+</section>
+
+<section class="ready" x-show="state==='results'"><span class="eyebrow">A RODA CONTINUA</span><h1>Bom encontro<br>com o ritmo!</h1><div class="score"><span x-text="score"></span><small>de 100 pontos</small></div><p x-text="hits.size+' de '+total+' batidas acompanhadas no tempo.'"></p><p>Experimente reconhecer o timbre de cada instrumento e manter o pulso constante.</p><div class="actions"><button @click="nextSong()">Próxima música</button><button class="ghost" @click="intro()">Voltar à introdução</button></div></section>
+<section class="tradition" id="tradicao" x-show="state !== 'playing'" aria-labelledby="tradition-title">
+  <div>
+    <span class="eyebrow">ESPÍRITO SANTO</span>
+    <h2 id="tradition-title">Conheça o congo capixaba</h2>
+    <p>Nas comunidades capixabas, o congo reúne canto, dança, percussão e devoção. É uma tradição viva, com raízes indígenas e afro-brasileiras, transmitida entre gerações. Em muitas festas de São Benedito, as bandas acompanham os cortejos e os rituais do mastro.</p>
+    <p>Os tambores firmam o pulso, a vareta raspa a casaca de cabeça esculpida e o mestre pode usar o apito para conduzir mudanças. Nas toadas, uma voz pode puxar o verso e o grupo responder. Cada banda tem seu jeito de tocar e cantar.</p>
+    <p>Você pode ouvir <em>Ajuda eu</em> no repertório da Barra do Jucu, onde as bandas de congo também cantam esse jongo. O karaokê do jogo usa letras da cartilha com marcações de tempo para acompanhar a percussão.</p>
+    <div class="culture-links">
+      <a href="https://acervoguilhermesantosneves.com.br/audio/a01/" target="_blank" rel="noopener">Ouça a Banda de Congo de Manguinhos</a>
+      <a href="https://museuvivodabarradojucu.com.br/project/historia-do-congo/" target="_blank" rel="noopener">História do congo na Barra do Jucu</a>
+      <a href="https://bcr.iphan.gov.br/bens-culturais/congo-do-espirito-santo/" target="_blank" rel="noopener">Conheça o registro do Iphan</a>
+    </div>
+  </div>
+  <figure class="landscape">
+    <img :src="landscape" width="1000" height="300" alt="Convento branco no alto do rochedo, diante da baía e da Terceira Ponte" loading="lazy">
+    <figcaption>Convento da Penha · Vila Velha</figcaption>
+  </figure>
+</section>
+<footer><span>Hands Congo · jogo educativo de código aberto</span><a href="/creditos.html">Fontes e créditos</a></footer>
+</main><script type="module" src="/src/main.js"></script></body></html>

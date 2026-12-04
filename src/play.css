@@ -1,0 +1,242 @@
+body:has(.game-active) { overflow: hidden; }
+
+.game-active > header,
+.game-active > footer { display: none; }
+
+.play {
+  position: fixed;
+  inset: 0;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: auto minmax(min-content, 1fr) auto;
+  gap: clamp(8px, 1.6vmin, 18px);
+  padding: clamp(10px, 2.5vmin, 30px);
+  padding-top: max(clamp(10px, 2.5vmin, 30px), env(safe-area-inset-top));
+  padding-bottom: max(clamp(10px, 2.5vmin, 30px), env(safe-area-inset-bottom));
+  padding-left: max(clamp(10px, 2.5vmin, 30px), env(safe-area-inset-left));
+  padding-right: max(clamp(10px, 2.5vmin, 30px), env(safe-area-inset-right));
+  overflow: auto;
+  background: #102b50;
+}
+
+.camera {
+  position: fixed;
+  z-index: -2;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 48% 34%, #315e9b, #142e56 57%, #0b1d37);
+}
+
+.camera-frame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, calc(100dvh * var(--camera-ratio)));
+  aspect-ratio: var(--camera-ratio);
+  transform: translate(-50%, -50%);
+}
+
+.camera video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(-1);
+}
+
+.camera video.hidden { display: none; }
+
+.camera-live::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, #07172fd9, transparent 23%, transparent 57%, #07172fdf),
+    linear-gradient(to right, #07172f7a, transparent 24%, transparent 76%, #07172f7a);
+  pointer-events: none;
+}
+
+.body-marker {
+  position: absolute;
+  z-index: 1;
+  width: 65px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #f5a9c5ad;
+  animation: flash .2s infinite alternate;
+}
+
+.body-marker img { display: block; width: 100%; height: auto; }
+
+.play-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(110px, 28vw) auto;
+  gap: clamp(8px, 2vw, 24px);
+  align-items: center;
+  padding: 0;
+  border: 0;
+}
+
+.play-heading h2 {
+  color: white;
+  font-size: clamp(1.25rem, 3.8vmin, 1.9rem);
+  font-weight: 750;
+  line-height: 1.1;
+  margin: 0 0 .2rem;
+}
+
+.play-heading p, .play-progress span {
+  color: #f0f6ff;
+  font-size: .875rem;
+  line-height: 1.25;
+  margin: 0;
+}
+
+.play-heading > button { background: #0d2448a8; padding: 8px 16px; }
+
+.play-progress progress {
+  display: block;
+  width: 100%;
+  height: 5px;
+  margin: 6px 0 0;
+  appearance: none;
+  border: 0;
+  border-radius: 100px;
+  background: #bbd3f564;
+  overflow: hidden;
+}
+
+.play-progress progress::-webkit-progress-bar { background: #bbd3f564; }
+.play-progress progress::-webkit-progress-value { background: #f5a9c5; }
+.play-progress progress::-moz-progress-bar { background: #f5a9c5; }
+
+.play-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(85px, 118px) minmax(0, 1fr) clamp(144px, 17vw, 225px);
+  gap: 12px;
+  align-items: start;
+}
+
+.instruments {
+  grid-column: 1;
+  display: grid;
+  gap: 5px;
+  align-self: center;
+}
+
+.instruments button {
+  display: grid;
+  justify-items: center;
+  padding: 4px 6px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  color: #fff;
+  font-size: .9rem;
+  text-shadow: 0 1px 5px #07162f, 0 0 10px #07162f;
+}
+
+.instruments img {
+  width: clamp(46px, 10vmin, 80px);
+  height: auto;
+  filter: drop-shadow(0 2px 3px #081727bf);
+}
+
+.instruments .target {
+  background: #3c7d3560;
+  border-color: #b2ff93;
+  box-shadow: inset 0 0 22px #7fea5844, 0 0 16px #152b2160;
+}
+
+.your-turn { color: #e3edff; font-size: .72rem; }
+.target .your-turn { color: #d6ffbd; }
+.instruments .active img { animation: flash .25s infinite alternate; }
+
+.play-culture { grid-column: 3; display: grid; gap: 10px; align-self: start; }
+.play-culture figure { margin: 0; }
+.historic-slides { background: #0a2045cb; border: 1px solid #a5bdef70; border-radius: 12px; overflow: hidden; }
+
+.historic-images { position: relative; aspect-ratio: 1000 / 420; background: #263f70; }
+.historic-images img[hidden] { display: none; }
+.historic-images img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+.historic-slides figcaption {
+  display: grid;
+  align-content: center;
+  min-height: 3.3rem;
+  padding: 6px 8px 3px;
+  line-height: 1.2;
+  font-size: .82rem;
+}
+
+.historic-slides figcaption span { font-size: .76rem; color: #d0e1f9; }
+.slide-controls { display: flex; gap: 4px; padding: 4px 6px 6px; }
+.slide-controls button { flex: 1; border-radius: 6px; padding: 4px; font-size: .72rem; min-height: 29px; }
+
+.congo-round { width: min(100%, 156px); justify-self: end; text-align: center; }
+.congo-round svg { display: block; width: 100%; height: auto; }
+.congo-round figcaption { color: #fbf3ff; font-size: .75rem; line-height: 1.15; text-shadow: 0 1px 5px #07162f; }
+.congo-round.dancing .congo-dancer {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: congo-step calc(120s / var(--dance-bpm, 76)) ease-in-out infinite;
+  animation-delay: var(--phase);
+}
+
+@keyframes congo-step {
+  0%, 100% { transform: translateX(-2px) rotate(-7deg); }
+  25%, 75% { transform: translateY(-4px) rotate(1deg); }
+  50% { transform: translateX(3px) rotate(8deg); }
+}
+
+.entry-countdown {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: .25rem;
+  text-align: center;
+  pointer-events: none;
+  text-shadow: 0 2px 12px #07162f, 0 0 18px #07162f;
+}
+
+.entry-countdown span { font-weight: 700; }
+.entry-countdown strong { font-size: clamp(4rem, 14vmin, 8rem); line-height: 1; font-variant-numeric: tabular-nums; }
+
+.play-bottom { position: relative; width: min(100%, 720px); margin-inline: auto; text-align: center; }
+.karaoke { padding: 9px 12px 10px; background: #071c3bc2; border: 1px solid #a5bdef57; border-radius: 12px; }
+.karaoke h2 { margin: .2em 0; color: #f4f7ff; font-family: Georgia, serif; font-size: clamp(1.22rem, 4vmin, 2.15rem); }
+.karaoke p { margin: auto; color: #e3edff; line-height: 1.28; font-size: .94rem; }
+.karaoke .eyebrow { font-size: .72rem; }
+.lyric-line { display: flex; justify-content: center; flex-wrap: wrap; gap: .07em .15em; }
+.lyric-word { display: inline-block; padding: .04em .14em; line-height: 1.25; border: 2px solid transparent; }
+.lyric-past { color: #bfd2f0; }
+.lyric-now { color: #172f54; background: #f5a9c5; border-color: #f5a9c5; border-radius: .18em; }
+.next-line > span:first-child { color: #c4d6ef; font-size: .76rem; }
+.automatic { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 4px 14px; margin-top: 5px; }
+.band-part { display: inline-flex; align-items: center; gap: 3px; font-size: .78rem; text-shadow: 0 1px 4px #07162f; }
+.band-part img { width: 32px; height: auto; }
+.band-part.pulse { color: #f5a9c5; text-decoration: underline; text-underline-offset: .25em; }
+.automatic button { padding: 0 8px; }
+.play-message { position: absolute; margin: 0; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); width: max-content; max-width: 100%; background: #0a2045db; border-radius: 6px; padding: 3px 8px; color: #fff; font-size: .84rem; }
+
+@media (max-width: 720px) {
+  .play-stage { grid-template-columns: 1fr; grid-template-rows: auto minmax(100px, 1fr) auto; gap: 4px; }
+  .play-culture { grid-column: 1; grid-row: 1; grid-template-columns: minmax(100px, 148px) minmax(75px, 102px); align-items: center; justify-content: end; gap: 6px; }
+  .congo-round { width: 100%; }
+  .congo-round figcaption { font-size: .7rem; }
+  .historic-slides figcaption { min-height: 0; font-size: .75rem; }
+  .historic-slides figcaption span { font-size: .7rem; }
+  .entry-countdown { grid-row: 2; }
+  .instruments { grid-row: 3; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .instruments img { width: clamp(41px, 13vmin, 60px); }
+  .instruments button { font-size: .78rem; }
+  .play-heading > button { padding: 7px 8px; font-size: .8rem; }
+  .play-heading p, .play-progress span { font-size: .75rem; }
+}
+
+@media (max-height: 520px) and (min-width: 721px) {
+  .instruments img { width: 40px; }
+  .congo-round { width: 95px; }
+}
