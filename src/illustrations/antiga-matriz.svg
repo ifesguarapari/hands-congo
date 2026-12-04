@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#214986"/><stop offset="1" stop-color="#aa98cf"/></linearGradient>
+    <linearGradient id="stone" x2="0" y2="1"><stop stop-color="#fdf2ef"/><stop offset="1" stop-color="#ddd4e8"/></linearGradient>
+    <pattern id="paving" width="45" height="19" patternUnits="userSpaceOnUse">
+      <path d="M0 7q22-8 45 0m-34 12q16-6 32 0" fill="none" stroke="#777b9c" opacity=".35" stroke-width="2"/>
+    </pattern>
+    <path id="opening" d="M0 0a11 9 0 0 1 22 0v31H0zM5 3v22m6-23v24m6-23v22" fill="#2e4f80" stroke="#637eab" stroke-width="2"/>
+  </defs>
+  <rect width="1000" height="420" fill="url(#sky)"/>
+  <path d="M74 78q24-13 55-7 38-14 89-1l34 7zM755 99q49-23 92-9 21-17 69 1l23 7z" fill="#d9c6df" opacity=".67"/>
+  <path d="M0 216q99-39 225-27 87-21 153 19 209-21 306-3 194-37 316-18v96H0z" fill="#627ea8"/>
+  <path d="M0 246l153-28 102 16 73-23 58 27 209 8 120-22 81 20 204-18v68H0z" fill="#4b638a"/>
+  <path d="M0 282q413-56 1000 0v138H0z" fill="#ac9fb6"/>
+  <path d="M0 282q413-56 1000 0v138H0z" fill="url(#paving)"/>
+  <path d="M303 284l-92 100h590L664 273z" fill="#d1bbca" opacity=".85"/>
+  <g stroke="#4a5c7d" stroke-width="3" stroke-linejoin="round">
+    <path d="M345 173l-81-33v129l81 21z" fill="#a5a9c5"/>
+    <path d="m253 139 73-49 32 78-15 7z" fill="#b77f99"/>
+    <path d="M339 290V164h253v126z" fill="url(#stone)"/>
+    <path d="M337 164v-11q31 4 52-14 16-26 42-29 10-18 34-27 22 9 34 27 27 4 43 29 14 18 51 14v11z" fill="#fff2f3"/>
+    <path d="M350 153q26 0 49-14 13-21 36-23 17-21 30-23 15 3 30 23 23 1 37 23 22 14 49 14M347 168h232"
+      fill="none" stroke="#8ea5cc" stroke-width="4"/>
+    <circle cx="465" cy="134" r="10" fill="#6987b1"/>
+    <path d="M465 83V60m-11 8h22" stroke="#e9d5ec" stroke-width="4"/>
+    <path d="M368 169v115m193-115v115" stroke="#c2b6d2" stroke-width="11"/>
+    <use href="#opening" x="393" y="192"/><use href="#opening" x="454" y="188"/><use href="#opening" x="515" y="192"/>
+    <path d="M446 290v-41a19 16 0 0 1 38 0v41z" fill="#315984"/>
+    <path d="M454 253v35m11-39v40m11-36v35" stroke="#6487b5" stroke-width="2"/>
+    <path d="M620 284V133h59v151Z" fill="#efe2f0"/>
+    <path d="M619 135v-10q5-17 30-28 24 9 31 28v10z" fill="#d5c6e2"/>
+    <path d="M649 98V81m-7 6h14" stroke="#ddcbe8"/>
+    <path d="M635 163a15 14 0 0 1 30 0v23h-30z" fill="#56749b"/>
+    <path d="M641 178q7-23 16 0z" fill="#dca882" stroke="none"/>
+    <path d="M330 289h270v12H330z" fill="#c8bed5"/>
+  </g>
+  <path d="M184 320h63l12 14h-88zm12-15h39v15h-39z" fill="#837993"/>
+  <path d="M216 307v-89m-21 23h42" fill="none" stroke="#6c677c" stroke-width="10"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M809 307q21-53 8-129" stroke="#665774" stroke-width="9"/>
+    <path d="M816 178q-23-31-63-20m66 20q-38-53-76-47m74 47q1-43 50-61m-49 62q36-34 78-14m-77 14q45 0 65 37" stroke="#435d86" stroke-width="8"/>
+  </g>
+</svg>

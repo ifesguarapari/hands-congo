@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 155" aria-hidden="true">
+  <defs>
+    <path id="roda-skirt" d="M-7-28H7Q11-17 19-7 8 2 0-1-8 2-19-7q8-10 12-21Z"/>
+    <g id="roda-figura" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m-7-7-3 9m17-9 3 9" stroke="#63394b" stroke-width="5"/>
+      <use href="#roda-skirt" fill="currentColor" stroke="#202749" stroke-width="1.5"/>
+      <path d="M-15-9q9 7 15 5 8 1 15-5M-5-25q-3 9-6 15m16-15 6 15" fill="none" stroke="#ffe2ed" stroke-opacity=".83" stroke-width="1.35"/>
+      <path d="m-9-36-8 6-8-4m34-2 8 6 8-4" fill="none" stroke="#9e634f" stroke-width="5"/>
+      <path d="M-11-38Q0-43 11-38l-4 12H-7z" fill="#fff3f6" stroke="#b5c3e4" stroke-width="1.6"/>
+      <ellipse cy="-47" rx="8" ry="9" fill="#ad7058"/>
+      <path d="M-8-48a8 8 0 0 1 16 0Q0-48-3-52z" fill="#30304d"/>
+      <circle cx="7" cy="-54" r="4" fill="currentColor"/>
+    </g>
+  </defs>
+  <ellipse cx="110" cy="104" rx="98" ry="41" fill="#15213c" opacity=".48"/>
+  <ellipse cx="110" cy="100" rx="85" ry="32" fill="none" stroke="#f7bcd3" stroke-opacity=".66" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/>
+  <g transform="translate(83 85) scale(.88)"><use class="congo-dancer" href="#roda-figura" style="color:#a5bfed;--phase:-.9s"/></g>
+  <g transform="translate(134 84) scale(.86)"><use class="congo-dancer" href="#roda-figura" style="color:#eca4c3;--phase:-.6s"/></g>
+  <g transform="translate(40 113) rotate(-10)"><use class="congo-dancer" href="#roda-figura" style="color:#b3bcf4;--phase:-.4s"/></g>
+  <g transform="translate(177 111) rotate(10)"><use class="congo-dancer" href="#roda-figura" style="color:#f4bdd0;--phase:-.14s"/></g>
+  <g transform="translate(83 138) rotate(-4) scale(1.05)"><use class="congo-dancer" href="#roda-figura" style="color:#e493ba;--phase:-.6s"/></g>
+  <g transform="translate(134 136) rotate(6) scale(1.05)"><use class="congo-dancer" href="#roda-figura" style="color:#91bdea;--phase:-.97s"/></g>
+</svg>

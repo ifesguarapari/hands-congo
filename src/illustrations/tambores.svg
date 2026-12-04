@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+  <defs>
+    <linearGradient id="wood"><stop stop-color="#926247"/><stop offset=".4" stop-color="#e6bd89"/><stop offset="1" stop-color="#654537"/></linearGradient>
+    <linearGradient id="band"><stop stop-color="#204069"/><stop offset=".44" stop-color="#5383a8"/><stop offset="1" stop-color="#1b3054"/></linearGradient>
+    <radialGradient id="skin" cx=".36" cy=".32" r=".71"><stop stop-color="#fff0c9"/><stop offset=".65" stop-color="#d4ac78"/><stop offset="1" stop-color="#a77752"/></radialGradient>
+    <g id="drum" stroke="#533629" stroke-width="2">
+      <path d="M15 33q5 52 8 86c12 22 60 25 74 0l8-86Z" fill="url(#wood)"/>
+      <path d="M17 43q37 24 85 0l-2 12q-40 24-81 0Zm4 58q39 23 79 0l-2 15q-38 23-75 0Z" fill="url(#band)"/>
+      <path d="M32 64v41m18-35 1 40m22-40-2 41m19-48-2 40" stroke="#855a44" opacity=".65" fill="none"/>
+      <ellipse cx="60" cy="34" rx="45" ry="24" fill="url(#skin)"/>
+      <ellipse cx="60" cy="32" rx="40" ry="19" fill="none" stroke="#f8d9a0" stroke-width="1.5" opacity=".65"/>
+      <path d="M16 37q5 25 21 27 27 9 55-4l11-17" fill="none" stroke="#ecd6ac" stroke-dasharray="2 4" stroke-width="2.5"/>
+      <path d="m27 66 6 29m59-32-6 30" stroke="#ecd6ac" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <ellipse cx="91" cy="153" rx="71" ry="10" fill="#081b37" opacity=".25"/>
+  <use href="#drum" transform="translate(70 35) rotate(14 60 70) scale(.86)"/>
+  <use href="#drum" transform="translate(9 12) rotate(-10 60 70)"/>
+</svg>

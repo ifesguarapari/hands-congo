@@ -1,0 +1,71 @@
+{
+  "bpm": 76,
+  "countIn": 4,
+  "songs": [
+    {
+      "title": "Abre a roda",
+      "order": ["quadra", "quadra"],
+      "sections": {
+        "quadra": {
+          "label": "Quadra",
+          "lines": [
+            [["Oi", 0.5],["abre", 1],["a", 0.5],["roda", 1.5]],
+            [["Deixa", 1],["a", 0.5],["ema", 1],["passear", 1.5]],
+            [["Peito", 1],["de", 0.5],["rola", 2]],
+            [["Coração", 1.5],["de", 0.5],["sabiá.", 2]]
+          ]
+        }
+      }
+    },
+    {
+      "title": "Ajuda eu",
+      "order": ["refrao", "estrofe", "refrao"],
+      "sections": {
+        "refrao": {
+          "label": "Refrão",
+          "lines": [
+            [["Ajuda", 1.5],["eu", 0.5],["tambor", 1.5]],
+            [["Ajuda", 1.5],["eu", 0.5],["cantar", 1.5]]
+          ]
+        },
+        "estrofe": {
+          "label": "Estrofe",
+          "lines": [
+            [["A", 0.5],["meia", 1],["noite", 1],["eu", 0.5],["vou", 0.5],["embora", 2]],
+            [["Tambor", 1.5],["de", 0.5],["Minas", 1.5]],
+            [["Faz", 0.5],["divisão", 1.5],["com", 0.5],["Carangola.", 2]]
+          ]
+        }
+      }
+    },
+    {
+      "title": "Anel de ouro",
+      "order": ["abertura", "refrao", "desfecho", "refrao"],
+      "sections": {
+        "abertura": {
+          "label": "Estrofe",
+          "lines": [
+            [["Perdi,", 1.5],["perdi,", 2]],
+            [["Prá", 0.5],["nunca", 1],["mais", 0.5],["achar.", 1.5]]
+          ]
+        },
+        "refrao": {
+          "label": "Refrão",
+          "lines": [
+            [["Meu", 0.5],["anel", 1],["de", 0.5],["ouro", 1.5]],
+            [["Na", 0.5],["areia", 1],["do", 0.5],["mar.", 1.5]]
+          ]
+        },
+        "desfecho": {
+          "label": "Estrofe",
+          "lines": [
+            [["Meu", 0.5],["anel", 1],["de", 0.5],["ouro", 1.5]],
+            [["Que", 0.5],["papai", 1],["me", 0.5],["deu.", 1.5]],
+            [["Quem", 0.5],["achou,", 1],["achou", 2]],
+            [["Quem", 0.5],["perdeu", 1],["foi", 0.5],["eu.", 2]]
+          ]
+        }
+      }
+    }
+  ]
+}
